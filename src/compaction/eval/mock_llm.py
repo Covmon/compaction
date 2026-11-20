@@ -19,6 +19,8 @@ MOCK_PROFILES: dict[str, dict] = {
     "truncate": {"forget_early": True, "error_rate": 0.1},
     "summary": {"error_rate": 0.3},
     "indexed": {},
+    "search": {"error_rate": 0.1},
+    "full": {},
 }
 
 _IDS_RE = re.compile(r"^Ids to index: (.*)$", re.MULTILINE)
@@ -87,6 +89,10 @@ class MockLLM(ScriptedLLM):
             self._fetched = True
             self.policy._submitted = False
             return tool_response("fetch_messages", {"ids": ["1"]}, text="Let me re-check my index.")
+        if name == "submit_answer" and "search_history" in names and not self._fetched:
+            self._fetched = True
+            self.policy._submitted = False
+            return tool_response("search_history", {"query": "ERROR"}, text="Let me search my history.")
         return tool_response(name, inp)
 
     def _indexer(self, text: str) -> LLMResponse:

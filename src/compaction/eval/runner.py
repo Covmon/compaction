@@ -23,7 +23,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-from compaction.agent import Agent, AgentConfig
+from compaction.agent import RETRIEVAL_TOOLS, Agent, AgentConfig
 from compaction.eval.tasks import InvestigationEnvironment, Task, grade, make_tasks
 from compaction.strategies import make_strategy
 from compaction.tokens import estimate_tokens
@@ -145,7 +145,7 @@ def _transcript_stats(transcript) -> dict:
                 fetch_calls += sum(
                     1
                     for b in m.content
-                    if b.get("type") == "tool_use" and b.get("name") == "fetch_messages"
+                    if b.get("type") == "tool_use" and b.get("name") in RETRIEVAL_TOOLS
                 )
             elif m.retrieved:
                 retrieved_tokens += estimate_tokens(m.content)

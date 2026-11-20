@@ -1,4 +1,4 @@
-"""Compaction strategies. `make_strategy("truncate" | "summary" | "indexed", **kw)`."""
+"""Compaction strategies. `make_strategy("truncate" | "summary" | "indexed" | "search" | "full", **kw)`."""
 
 from __future__ import annotations
 
@@ -25,4 +25,12 @@ def make_strategy(name: str, **kw) -> CompactionStrategy:
         from .indexed import IndexedRetentionStrategy  # lazy: built by a later agent
 
         return IndexedRetentionStrategy(**kw)
+    if name == "search":
+        from .search import SearchStrategy
+
+        return SearchStrategy(**kw)
+    if name == "full":
+        from .full import FullContextStrategy
+
+        return FullContextStrategy(**kw)
     raise ValueError(f"unknown strategy {name!r}")

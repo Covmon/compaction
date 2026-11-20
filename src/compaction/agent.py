@@ -21,6 +21,8 @@ MAX_TOKENS_NOTE = (
 )
 MIN_RESULT_CHARS = 200
 FETCH_TOOL = "fetch_messages"
+# Tools whose results are copies of earlier messages (stored with `retrieved=True`).
+RETRIEVAL_TOOLS = {FETCH_TOOL, "search_history"}
 
 
 class Environment(Protocol):
@@ -225,7 +227,7 @@ class Agent:
                 fresh, fetched = [], []
                 for u in uses:
                     r = self._run_tool(handlers, u)
-                    (fetched if u["name"] == FETCH_TOOL else fresh).append(r)
+                    (fetched if u["name"] in RETRIEVAL_TOOLS else fresh).append(r)
                 if fresh:
                     self._add("user", fresh)
                 if fetched:

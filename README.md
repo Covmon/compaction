@@ -42,6 +42,12 @@ Example index (rendered form):
 | `truncate` | Baseline | Drop the oldest messages and keep the last K | none |
 | `summary` | Traditional compaction | A small model writes a structured prose summary; new context = summary + last K messages | none |
 | `indexed` | Indexed Retention | A small model updates the index; new context = index + last K messages | `read_index`, `fetch_messages` |
+| `search` | Retrieval baseline | Drop the oldest messages like `truncate`; no LLM, no index | `search_history` (BM25 keyword search over the verbatim transcript; same result budget as `fetch_messages`) |
+| `full` | Ceiling | Never compacts. Run with `--context-cap 100000` so the whole investigation fits | none |
+
+`search` separates the value of verbatim retrieval from the value of the LLM-written index.
+`full` gives the best score achievable on these tasks, so other strategies can be reported as
+the share of the gap they close between `truncate` and `full`.
 
 ## The eval
 
